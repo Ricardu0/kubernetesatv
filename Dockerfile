@@ -1,18 +1,18 @@
-# Use imagem oficial leve do Python
-FROM python:3.11-slim
+# Use uma imagem base Python
+FROM python:3.9-slim
 
+# Defina o diretório de trabalho dentro do contêiner
 WORKDIR /app
 
-# Copia requirements e instala dependencias (cache-friendly)
-COPY requirements.txt .
-
+# Copie o arquivo de requisitos e instale as dependências
+COPY requirements.txt requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copia resto do código
+# Copie o restante do código da sua aplicação para o contêiner
 COPY . .
 
-# Expõe porta (mesma do app)
+# Exponha a porta que a aplicação Flask usa
 EXPOSE 5000
 
-# Comando de execução (bom para produção)
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app", "--workers", "2"]
+# Comando para rodar a aplicação quando o contêiner iniciar
+CMD ["flask", "run", "--host=0.0.0.0", "--port=5000"]
